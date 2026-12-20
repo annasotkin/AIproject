@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Центр психологического благополучия, карьеры и обучения — Концепция</title>
+  <style>
+    :root {
+      --bg-base: #F7F5EF;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFECE3;
+      --ink-main: #1F2421;
+      --ink-muted: #555D58;
+      --green-deep: #274A3E;
+      --green-soft: rgba(39, 74, 62, 0.08);
+      --terra: #C8764C;
+      --terra-soft: rgba(200, 118, 76, 0.10);
+      --border-light: rgba(31, 36, 33, 0.09);
+      --serif: Georgia, "Cambria", "Times New Roman", serif;
+      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E7E3D8;
+      color: var(--ink-main);
+      font-family: var(--sans);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen presentation wrapper */
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .toolbar button {
+      border: none;
+      background: var(--green-deep);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      opacity: 0.92;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 20px 56px;
+    }
+
+    /* Exact 16:9 slide: 13.333in x 7.5in = 1280px x 720px at 96dpi */
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background-color: var(--bg-base);
+      overflow: hidden;
+      padding: 58px 72px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 14px 40px rgba(31, 36, 33, 0.10);
+    }
+
+    /* Subtle calm organic ambient background (no stock photos) */
+    .bg-wash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(39, 74, 62, 0.065) 0%, rgba(39, 74, 62, 0) 44%),
+        radial-gradient(circle at 8% 88%, rgba(200, 118, 76, 0.065) 0%, rgba(200, 118, 76, 0) 42%);
+    }
+
+    .bg-wash-alt {
+      background:
+        radial-gradient(circle at 12% 16%, rgba(39, 74, 62, 0.055) 0%, rgba(39, 74, 62, 0) 40%),
+        radial-gradient(circle at 90% 86%, rgba(200, 118, 76, 0.07) 0%, rgba(200, 118, 76, 0) 44%);
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(85, 93, 88, 0.72);
+      padding-top: 12px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      margin-bottom: 18px;
+    }
+
+    h1.hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 52px;
+      line-height: 1.14;
+      color: var(--ink-main);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    h2.slide-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1.18;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    .accent-rule {
+      width: 58px;
+      height: 3px;
+      background: var(--terra);
+      border-radius: 2px;
+      margin-top: 28px;
+    }
+
+    /* Slide 1 */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 56px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .hero-sub {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 590px;
+    }
+
+    .hero-meta {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-light);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    .hero-visual {
+      height: 520px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, #ECE8DC 0%, #E5EBE5 55%, #F0E6DC 100%);
+      border: 1px solid rgba(39, 74, 62, 0.12);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      overflow: hidden;
+    }
+
+    .hero-orbit {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(39, 74, 62, 0.18);
+    }
+
+    .orbit-ring.r1 { width: 340px; height: 340px; }
+    .orbit-ring.r2 { width: 252px; height: 252px; border-color: rgba(200, 118, 76, 0.28); border-style: dashed; }
+    .orbit-ring.r3 { width: 162px; height: 162px; background: rgba(255, 255, 255, 0.72); border-color: rgba(39, 74, 62, 0.16); }
+
+    .orbit-core {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .orbit-core span {
+      display: block;
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--green-deep);
+      line-height: 1.25;
+    }
+
+    .orbit-node {
+      position: absolute;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 20px rgba(31, 36, 33, 0.06);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green-deep); }
+    .dot-terra { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); }
+    .dot-ink { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-main); }
+
+    .node-top { top: 10px; left: 50%; transform: translateX(-50%); }
+    .node-bl { bottom: 32px; left: -16px; }
+    .node-br { bottom: 32px; right: -16px; }
+
+    /* Slide 2 */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+      flex: 1;
+      margin-top: 10px;
+    }
+
+    .lead-green {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--green-deep);
+      margin-bottom: 24px;
+    }
+
+    .pain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pain-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+
+    .pain-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .pain-text {
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink-main);
+    }
+
+    .pain-text strong {
+      font-weight: 700;
+    }
+
+    .route-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 30px 28px;
+      box-shadow: 0 10px 28px rgba(31, 36, 33, 0.04);
+    }
+
+    .route-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terra);
+      margin-bottom: 10px;
+    }
+
+    .route-panel h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.28;
+      margin-bottom: 20px;
+      color: var(--ink-main);
+    }
+
+    .route-step {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--bg-base);
+      border-left: 3px solid var(--green-deep);
+      margin-bottom: 12px;
+    }
+
+    .route-step:last-child {
+      margin-bottom: 0;
+      border-left-color: var(--terra);
+    }
+
+    .route-step-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+
+    .route-step:last-child .route-step-label {
+      color: var(--terra);
+    }
+
+    .route-step p {
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    /* Slide 3 */
+    .cards-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 204px;
+      box-shadow: 0 4px 14px rgba(31, 36, 33, 0.03);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-green { background: var(--green-soft); color: var(--green-deep); }
+    .icon-terra { background: var(--terra-soft); color: var(--terra); }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-main);
+    }
+
+    .service-card p {
+      font-size: 14.8px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green-deep);
+      background: var(--bg-base);
+      padding: 5px 10px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Slide 4 */
+    .ladder-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .ladder-step {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .step-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .b-green { background: var(--green-deep); }
+    .b-terra { background: var(--terra); }
+    .b-ink { background: var(--ink-main); }
+
+    .step-line {
+      height: 2px;
+      background: var(--green-deep);
+      margin-bottom: 22px;
+      opacity: 0.85;
+    }
+
+    .step-line.l-terra { background: var(--terra); }
+    .step-line.l-ink { background: var(--ink-main); }
+
+    .ladder-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 20px;
+      min-height: 224px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ladder-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .ladder-card p {
+      font-size: 15.2px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .ladder-goal {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    .ladder-note {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .ladder-note strong {
+      color: var(--ink-main);
+    }
+
+    /* Slide 5 */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 42px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .eco-col {
+      padding: 12px 36px;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .eco-col:first-child { padding-left: 0; }
+    .eco-col:last-child { padding-right: 0; border-right: none; }
+
+    .eco-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .eco-col h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    .eco-desc {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .eco-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .eco-bullets li {
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .eco-bullets li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-deep);
+      flex-shrink: 0;
+    }
+
+    .eco-col.is-terra .eco-bullets li::before {
+      background: var(--terra);
+    }
+
+    .eco-flow-bar {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .eco-flow-bar span strong {
+      color: var(--green-deep);
+    }
+
+    /* Slide 6 */
+    .auto-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auto-item {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .auto-item-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .auto-item-title .tag-safe {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--terra-soft);
+      color: var(--terra);
+    }
+
+    .auto-item p {
+      font-size: 14.8px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .arch-card {
+      background: #223B32;
+      color: #F7F5EF;
+      border-radius: 20px;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .arch-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E3A07E;
+    }
+
+    .arch-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    .arch-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    .arch-box strong {
+      display: block;
+      font-size: 13.5px;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+
+    .arch-box span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: rgba(247, 245, 239, 0.80);
+    }
+
+    .arch-arrow {
+      text-align: center;
+      font-size: 13px;
+      color: #E3A07E;
+      line-height: 1;
+      margin: -6px 0;
+    }
+
+    /* Print / PDF exact 16:9 styling */
+    @page {
+      size: 13.3333in 7.5in;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: var(--bg-base);
+        margin: 0;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .deck {
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        width: 13.3333in;
+        height: 7.5in;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>6 слайдов • 16:9</span>
+    <button onclick="window.print()">Сохранить в PDF</button>
+  </div>
+
+  <main class="deck">
+    <!-- SLIDE 1 -->
+    <section class="slide">
+      <div class="bg-wash"></div>
+      <div class="slide-inner">
+        <div class="hero-layout">
+          <div>
+            <div class="eyebrow">Концепция и цифровая экосистема</div>
+            <h1 class="hero-title">Центр психологического благополучия, карьеры и обучения</h1>
+            <p class="hero-sub">
+              Осознанное восстановление, развитие и комплексная поддержка людей в точках изменений и высоких нагрузок.
+            </p>
+            <div class="hero-meta">
+              <span class="pill"><span class="dot-green"></span>Очный центр и онлайн-формат</span>
+              <span class="pill"><span class="dot-terra"></span>Психология • Карьера • Телесность</span>
+            </div>
+            <div class="accent-rule"></div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-orbit">
+              <div class="orbit-ring r1"></div>
+              <div class="orbit-ring r2"></div>
+              <div class="orbit-ring r3"></div>
+              <div class="orbit-core">
+                <span>Опора<br/>и баланс</span>
+              </div>
+              <div class="orbit-node node-top"><span class="dot-green"></span>Психотерапия и EMDR</div>
+              <div class="orbit-node node-bl"><span class="dot-terra"></span>Телесные практики</div>
+              <div class="orbit-node node-br"><span class="dot-ink"></span>Карьера и обучение</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Центр психологического благополучия, карьеры и обучения</span>
+        <span>01 / 06</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="bg-wash bg-wash-alt"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Какую боль клиента мы решаем</h2>
+        <div class="split-2">
+          <div>
+            <p class="lead-green">Пять ключевых запросов, по которым строится подбор специалиста на сайте и в чат-боте:</p>
+            <div class="pain-list">
+              <div class="pain-item">
+                <div class="pain-num">1</div>
+                <div class="pain-text"><strong>Эмоциональное выгорание:</strong> хронический стресс и истощение ресурса</div>
+              </div>
+              <div class="pain-item">
+                <div class="pain-num">2</div>
+                <div class="pain-text"><strong>Тревога и панические состояния:</strong> острые реакции, страхи и потеря опоры</div>
+              </div>
+              <div class="pain-item">
+                <div class="pain-num">3</div>
+                <div class="pain-text"><strong>Карьерные тупики:</strong> смена профессии, новой роли и поиск направления</div>
+              </div>
+              <div class="pain-item">
+                <div class="pain-num">4</div>
+                <div class="pain-text"><strong>Телесные зажимы и психосоматика:</strong> перегрузка нервной системы и потеря тонуса</div>
+              </div>
+              <div class="pain-item">
+                <div class="pain-num">5</div>
+                <div class="pain-text"><strong>Семейное напряжение и самооценка:</strong> сложности в отношениях и воспитании</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="route-panel">
+            <div class="route-panel-title">Логика для сайта и бота</div>
+            <h3>От запроса клиента — к точному маршруту</h3>
+            <div class="route-step">
+              <div class="route-step-label">Шаг 1 • Входная кнопка</div>
+              <p>5 болей становятся 5 точками входа на главной странице сайта и стартовыми кнопками в чат-боте.</p>
+            </div>
+            <div class="route-step">
+              <div class="route-step-label">Шаг 2 • Быстрая квалификация</div>
+              <p>Короткий тест определяет глубину состояния и подбирает метод: личная терапия, группа, коучинг или массаж.</p>
+            </div>
+            <div class="route-step">
+              <div class="route-step-label">Шаг 3 • Запись без лишних шагов</div>
+              <p>Клиент сразу видит подходящего эксперта, длительность сессии и ближайший свободный слот.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Входные кластеры и маршрутизация</span>
+        <span>02 / 06</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="bg-wash"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Что получает конечный потребитель</h2>
+        <div class="cards-grid-6">
+          <div class="service-card">
+            <div>
+              <div class="card-head">
+                <div class="icon-box icon-green">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0-9-9c0 3.2 1.7 6 4.2 7.6L7 22l3.1-.7c.6.2 1.2.2 1.9.2Z"/></svg>
+                </div>
+                <h3>Индивидуальная терапия</h3>
+              </div>
+              <p>Психологическое консультирование, трансперсональный подход, EMDR и работа с глубинными эмоциями.</p>
+            </div>
+            <span class="card-tag">45–60 мин • очно и онлайн</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="card-head">
+                <div class="icon-box icon-green">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+                </div>
+                <h3>Карьерный коучинг</h3>
+              </div>
+              <p>Поиск профессионального пути, стратегия смены роли, укрепление уверенности и самооценки.</p>
+            </div>
+            <span class="card-tag">Индивидуально • трекинг целей</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="card-head">
+                <div class="icon-box icon-terra">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Терапевтические группы</h3>
+              </div>
+              <p>Мини-группы: антивыгорание, антитревога, метафорические карты (МАК) и самопознание.</p>
+            </div>
+            <span class="card-tag">6–10 человек • курс встреч</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="card-head">
+                <div class="icon-box icon-terra">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.5-3.2 7-7 7-11a7 7 0 0 0-14 0c0 4 2.5 7.8 7 11Z"/><path d="M12 11v6"/></svg>
+                </div>
+                <h3>Оздоровительный массаж</h3>
+              </div>
+              <p>Классический, спортивный, лимфодренажный, детский массаж и телесно-ориентированные практики.</p>
+            </div>
+            <span class="card-tag">Очно в кабинете • разово и курсом</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="card-head">
+                <div class="icon-box icon-green">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <h3>Обучение и интенсивы</h3>
+              </div>
+              <p>Сертифицированный курс массажа (120 ак. ч.), практические интенсивы по EQ и саморегуляции.</p>
+            </div>
+            <span class="card-tag">Потоки • сертификация</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="card-head">
+                <div class="icon-box icon-terra">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h6"/></svg>
+                </div>
+                <h3>Корпоративный wellness</h3>
+              </div>
+              <p>Воркшопы, антистресс-сессии и поддержка команд при нагрузках и реструктуризации.</p>
+            </div>
+            <span class="card-tag">B2B-формат • под запрос</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Продуктовая матрица центра</span>
+        <span>03 / 06</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="bg-wash bg-wash-alt"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Продуктовая лестница клиента</h2>
+        <div class="ladder-wrap">
+          <div class="ladder-grid">
+            <div class="ladder-step">
+              <div class="step-badge b-green">1</div>
+              <div class="step-line"></div>
+              <div class="ladder-card">
+                <div>
+                  <h3>Вход и диагностика</h3>
+                  <p>Онлайн-тест состояния, тематические гайды и текстовые чек-листы самопомощи.</p>
+                </div>
+                <div class="ladder-goal">Цель: бережное знакомство</div>
+              </div>
+            </div>
+
+            <div class="ladder-step">
+              <div class="step-badge b-green">2</div>
+              <div class="step-line"></div>
+              <div class="ladder-card">
+                <div>
+                  <h3>Групповой формат</h3>
+                  <p>Терапевтические мини&#8209;группы, практики заземления и тематические интенсивы.</p>
+                </div>
+                <div class="ladder-goal">Цель: первый устойчивый опыт</div>
+              </div>
+            </div>
+
+            <div class="ladder-step">
+              <div class="step-badge b-terra">3</div>
+              <div class="step-line l-terra"></div>
+              <div class="ladder-card">
+                <div>
+                  <h3>Глубокая работа</h3>
+                  <p>Личная терапия (в т.ч. EMDR), карьерный коучинг и курсовой массаж.</p>
+                </div>
+                <div class="ladder-goal">Цель: системные изменения</div>
+              </div>
+            </div>
+
+            <div class="ladder-step">
+              <div class="step-badge b-ink">4</div>
+              <div class="step-line l-ink"></div>
+              <div class="ladder-card">
+                <div>
+                  <h3>Масштабирование</h3>
+                  <p>Обучение массажу (120 ак. ч.), длительные абонементы и B2B-пакеты.</p>
+                </div>
+                <div class="ladder-goal">Цель: высокий LTV и B2B</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ladder-note">
+            <span><strong>Связь с разработкой:</strong> каждый уровень лестницы определяет конкретный CTA в чат-боте и на страницах сайта.</span>
+            <span>Лид → Консультация → Курс / B2B</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Воронка и путь развития клиента</span>
+        <span>04 / 06</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div class="bg-wash"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Цифровая экосистема взаимодействия</h2>
+        <div class="eco-grid">
+          <div class="eco-col">
+            <div class="eco-icon icon-green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Сайт центра</h3>
+            <p class="eco-desc">Понятная витрина направлений, профили экспертов с подходами и мгновенная онлайн-запись.</p>
+            <ul class="eco-bullets">
+              <li>Фильтр по запросу и методу</li>
+              <li>Карточки экспертов и форматы</li>
+              <li>Выбор слота и онлайн-оплата</li>
+            </ul>
+          </div>
+
+          <div class="eco-col is-terra">
+            <div class="eco-icon icon-terra">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/><path d="M9 17h6"/></svg>
+            </div>
+            <h3>Умный чат-бот</h3>
+            <p class="eco-desc">Первичная самодиагностика (тест), бережный подбор формата работы и быстрая запись без звонков.</p>
+            <ul class="eco-bullets">
+              <li>Квиз из 4–5 вопросов по состоянию</li>
+              <li>Выдача гайда или чек-листа</li>
+              <li>Бронь слота и напоминания</li>
+            </ul>
+          </div>
+
+          <div class="eco-col">
+            <div class="eco-icon icon-green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Личный кабинет (Web)</h3>
+            <p class="eco-desc">Единое веб-пространство клиента без установки отдельного приложения на старте проекта.</p>
+            <ul class="eco-bullets">
+              <li>Расписание и перенос встреч</li>
+              <li>Чек-листы и материалы к сессиям</li>
+              <li>История визитов и абонементы</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="eco-flow-bar">
+          <span><strong>Сайт / Реклама</strong> (витрина и квиз)</span>
+          <span>→</span>
+          <span><strong>Чат-бот</strong> (квалификация и слот)</span>
+          <span>→</span>
+          <span><strong>Календарь и оплата</strong></span>
+          <span>→</span>
+          <span><strong>Веб-кабинет</strong> (повторные визиты)</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Архитектура MVP для веб-разработки</span>
+        <span>05 / 06</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div class="bg-wash bg-wash-alt"></div>
+      <div class="slide-inner">
+        <h2 class="slide-title">Инструменты автоматизации и роста</h2>
+        <div class="split-2">
+          <div class="auto-list">
+            <div class="auto-item">
+              <div class="auto-item-title">Умная квалификация</div>
+              <p>Автоматический подбор метода (терапия, коучинг, массаж или группа) и синхронизация слотов в календаре специалистов.</p>
+            </div>
+
+            <div class="auto-item">
+              <div class="auto-item-title">
+                Безопасный контур
+                <span class="tag-safe">Этика</span>
+              </div>
+              <p>Дисклеймер в боте (не заменяет врача) и моментальный перевод острых кризисных состояний на экстренную помощь.</p>
+            </div>
+
+            <div class="auto-item">
+              <div class="auto-item-title">Автосопровождение (CRM + бот)</div>
+              <p>Онбординг перед первой встречей, текстовые задания и чек-листы между сессиями, сбор обратной связи и продление.</p>
+            </div>
+
+            <div class="auto-item">
+              <div class="auto-item-title">Прозрачная аналитика</div>
+              <p>Конверсия квиза в запись, загрузка кабинетов и мастеров, повторные визиты (LTV) и автоматические счета.</p>
+            </div>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-eyebrow">Дорожная карта запуска</div>
+            <h3>От презентации к рабочему продукту</h3>
+
+            <div class="arch-box">
+              <strong>Этап 1 • Логика и прототип</strong>
+              <span>Матрица «запрос → метод → эксперт», тексты квиза и кризисный фильтр безопасности.</span>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-box">
+              <strong>Этап 2 • Сайт + Чат-бот (MVP)</strong>
+              <span>Витрина направлений, онлайн-бронирование слотов, оплата и авто-напоминания.</span>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-box">
+              <strong>Этап 3 • Кабинет и аналитика</strong>
+              <span>Веб-кабинет клиента с чек-листами, учёт загрузки кабинетов и B2B-заявки.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Операционный и технический контур</span>
+        <span>06 / 06</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Keyboard navigation between slides in screen mode
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentIdx = 0;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        currentIdx = Math.min(slides.length - 1, currentIdx + 1);
+        slides[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        currentIdx = Math.max(0, currentIdx - 1);
+        slides[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  </script>
+</body>
+</html>
